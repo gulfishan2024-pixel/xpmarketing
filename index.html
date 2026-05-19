@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XP Marketing BTL | Premium Digital Marketing Agency</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#E11D48',
+                        'brand-dark': '#050505',
+                        'brand-gray': '#1F2937',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(31, 41, 55, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #E11D48);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hover-glow:hover {
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.3);
+        }
+        body {
+            background-color: #050505;
+            color: #F9FAFB;
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-gap: 2rem;
+            grid-auto-flow: dense;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden" x-data="{ 
+    mobileMenuOpen: false, 
+    scrolled: false, 
+    activeCategory: 'All',
+    selectedProject: null,
+    projects: [
+        {
+            title: 'Automatehome.pk',
+            category: 'E-commerce',
+            image: 'image/projects/automatehome.png',
+            desc: 'A complete smart home automation platform with high-end product showcasing and seamless user experience.',
+            tags: ['Smart Home', 'Automation', 'Tech']
+        },
+        {
+            title: 'Innovative Solar',
+            category: 'Solar Business',
+            image: 'image/projects/innovative-solar.jpg',
+            desc: 'Creative social media campaign and branding for a leading solar energy provider, focused on sustainable growth.',
+            tags: ['Branding', 'Solar', 'Green Energy']
+        },
+        {
+            title: 'PakPulse',
+            category: 'News Media',
+            image: 'image/projects/pakpulse.png',
+            desc: 'Modern news and media branding with a focus on bold typography and high-impact visual communication.',
+            tags: ['Media', 'Logo Design', 'Publishing']
+        },
+        {
+            title: 'TaxNex',
+            category: 'Corporate',
+            image: 'image/projects/taxnex.png',
+            desc: 'Professional accounting and tax services identity design, conveying trust and reliability.',
+            tags: ['Professional Services', 'Branding', 'Corporate']
+        },
+        {
+            title: 'Beauty Saloon Abeera',
+            category: 'Branding',
+            image: 'image/projects/abeera-saloon.png',
+            desc: 'Elegant branding for a high-end beauty salon, featuring sophisticated aesthetics and luxury appeal.',
+            tags: ['Beauty', 'Identity', 'Fashion']
+        },
+        {
+            title: 'Lahore Tech',
+            category: 'Tech Solutions',
+            image: 'image/projects/lahoretech.png',
+            desc: 'Cutting-edge tech solutions platform showcasing security and automation systems in Lahore.',
+            tags: ['Security', 'Tech', 'Lahore']
+        },
+        {
+            title: 'Usman DigiGuard',
+            category: 'Tech Solutions',
+            image: 'image/projects/usman-digiguard.png',
+            desc: 'Security and digital guarding services branding for the Pakistan market.',
+            tags: ['Security', 'Branding', 'Digital']
+        },
+        {
+            title: 'Life Liquid',
+            category: 'Branding',
+            image: 'image/projects/life-liquid.png',
+            desc: 'Creative logo and brand identity for a premium beverage or liquid product line.',
+            tags: ['Product Design', 'Identity']
+        },
+        {
+            title: 'Imran Traders',
+            category: 'Corporate',
+            image: 'image/projects/imran-traders.png',
+            desc: 'Business identity and marketing assets for a multi-sector trading firm.',
+            tags: ['Trading', 'Marketing', 'Corporate']
+        },
+        {
+            title: 'Data Tarpal',
+            category: 'Corporate',
+            image: 'image/projects/data-tarpal.png',
+            desc: 'Professional branding and identity for an industrial tarpal manufacturing business.',
+            tags: ['Industrial', 'Branding', 'Logo']
+        },
+        {
+            title: 'Madina Traders',
+            category: 'Corporate',
+            image: 'image/projects/madina-traders.png',
+            desc: 'Comprehensive branding and social media assets for an LPG gas cylinder provider.',
+            tags: ['LPG', 'Branding', 'Social Media']
+        },
+        {
+            title: 'MS Solutions',
+            category: 'Tech Solutions',
+            image: 'image/projects/ms-solutions.png',
+            desc: 'Innovative technical solutions and corporate identity for MS Solutions.',
+            tags: ['IT Solutions', 'Corporate', 'Branding']
+        },
+        {
+            title: 'Mustafai Pakwan',
+            category: 'Branding',
+            image: 'image/projects/mustafai-pakwan.png',
+            desc: 'Appetizing visual identity and marketing for a traditional pakwan and catering center.',
+            tags: ['Catering', 'Food', 'Branding']
+        }
+    ]
+}" @scroll.window="scrolled = (window.pageYOffset > 20)">
+
+    <!-- Background Particles -->
+    <canvas id="particles" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 transition-all duration-300" :class="scrolled ? 'h-16' : 'h-20'">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center space-x-2">
+                        <span class="text-2xl font-display font-bold text-brand-red">XP</span>
+                        <span class="text-xl font-display font-bold tracking-tight">MARKETING BTL</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-brand-red px-3 py-2 transition-colors font-medium">Home</a>
+                        <a href="#about" class="hover:text-brand-red px-3 py-2 transition-colors font-medium">About</a>
+                        <a href="#services" class="hover:text-brand-red px-3 py-2 transition-colors font-medium">Services</a>
+                        <a href="#portfolio" class="hover:text-brand-red px-3 py-2 transition-colors font-medium">Portfolio</a>
+                        <a href="#contact" class="bg-brand-red hover:bg-red-700 px-6 py-2 rounded-full font-bold transition-all shadow-lg shadow-brand-red/20">Get Started</a>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none transition-all">
+                        <i :data-lucide="mobileMenuOpen ? 'x' : 'menu'" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden" x-show="mobileMenuOpen" 
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-4"
+             @click.away="mobileMenuOpen = false">
+            <div class="px-4 pt-2 pb-6 space-y-2 glass border-t border-white/5 mx-2 rounded-3xl mt-2">
+                <a href="#home" @click="mobileMenuOpen = false" class="block px-3 py-3 rounded-2xl hover:bg-brand-red/10 transition-colors font-medium text-lg">Home</a>
+                <a href="#about" @click="mobileMenuOpen = false" class="block px-3 py-3 rounded-2xl hover:bg-brand-red/10 transition-colors font-medium text-lg">About</a>
+                <a href="#services" @click="mobileMenuOpen = false" class="block px-3 py-3 rounded-2xl hover:bg-brand-red/10 transition-colors font-medium text-lg">Services</a>
+                <a href="#portfolio" @click="mobileMenuOpen = false" class="block px-3 py-3 rounded-2xl hover:bg-brand-red/10 transition-colors font-medium text-lg">Portfolio</a>
+                <a href="#contact" @click="mobileMenuOpen = false" class="block px-3 py-4 rounded-2xl bg-brand-red text-center font-bold text-lg">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden pt-20">
+            <!-- Animated Background Shapes -->
+            <div class="absolute inset-0 z-0">
+                <div class="absolute top-1/4 -left-1/4 w-96 h-96 bg-brand-red/10 rounded-full blur-[100px] animate-pulse"></div>
+                <div class="absolute bottom-1/4 -right-1/4 w-96 h-96 bg-brand-red/10 rounded-full blur-[100px] animate-pulse" style="animation-delay: 2s;"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-5xl md:text-8xl font-display font-bold leading-tight mb-6" data-aos="fade-up">
+                    Grow Your <span class="text-brand-red">Brand</span>,<br>
+                    Grow Your <span class="text-gradient">Business</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="200">
+                    Creative Marketing Solutions That Deliver Real Results. We turn visions into high-performing digital realities.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6" data-aos="fade-up" data-aos-delay="400">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-brand-red hover:bg-red-700 rounded-full text-lg font-bold transition-all transform hover:scale-105">
+                        Contact Us
+                    </a>
+                    <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 glass hover:bg-white/10 rounded-full text-lg font-bold transition-all">
+                        View Portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div data-aos="fade-right">
+                        <h2 class="text-brand-red font-display font-bold tracking-widest uppercase mb-4">About the Agency</h2>
+                        <h3 class="text-4xl md:text-5xl font-display font-bold mb-8">Elevating Brands in the <span class="text-gradient">Digital Age</span></h3>
+                        <p class="text-gray-400 text-lg mb-6 leading-relaxed">
+                            XP Marketing BTL, led by <strong>Zubair</strong>, is a premier digital marketing and creative agency based in Lahore, Pakistan. We specialize in transforming businesses into market leaders through innovative branding, strategic marketing, and cutting-edge creative solutions.
+                        </p>
+                        <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                            Our team of experts combines data-driven insights with boundless creativity to deliver results that matter. Whether you're a local startup or an international brand, we help you connect with your audience and achieve sustainable growth.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="glass p-6 rounded-2xl border-l-4 border-brand-red">
+                                <h4 class="text-3xl font-display font-bold mb-2">250+</h4>
+                                <p class="text-gray-400">Projects Delivered</p>
+                            </div>
+                            <div class="glass p-6 rounded-2xl border-l-4 border-brand-red">
+                                <h4 class="text-3xl font-display font-bold mb-2">12+</h4>
+                                <p class="text-gray-400">Years Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative" data-aos="fade-left">
+                        <div class="aspect-square rounded-3xl overflow-hidden glass p-2">
+                            <img src="image/1.png" alt="XP Marketing Branding" class="w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                        </div>
+                        <!-- Decorative element -->
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-brand-red/20 rounded-full blur-3xl animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-brand-dark/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="text-brand-red font-display font-bold tracking-widest uppercase mb-4">Our Expertise</h2>
+                    <h3 class="text-4xl md:text-5xl font-display font-bold">Solutions for <span class="text-gradient">Growth</span></h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service cards as before... -->
+                    <div class="glass p-8 rounded-3xl hover-glow transition-all duration-500 group" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-red transition-colors duration-500">
+                            <i data-lucide="megaphone" class="text-brand-red group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h4 class="text-xl font-display font-bold mb-4">Social Media Marketing</h4>
+                        <p class="text-gray-400">Strategic campaigns that engage audiences and build loyal communities across all major platforms.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover-glow transition-all duration-500 group" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-red transition-colors duration-500">
+                            <i data-lucide="palette" class="text-brand-red group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h4 class="text-xl font-display font-bold mb-4">Graphic Design</h4>
+                        <p class="text-gray-400">High-impact visual designs that communicate your brand message with clarity and style.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover-glow transition-all duration-500 group" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-red transition-colors duration-500">
+                            <i data-lucide="gem" class="text-brand-red group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h4 class="text-xl font-display font-bold mb-4">Branding</h4>
+                        <p class="text-gray-400">Comprehensive brand identity development including logos, typography, and brand guidelines.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover-glow transition-all duration-500 group" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-red transition-colors duration-500">
+                            <i data-lucide="video" class="text-brand-red group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h4 class="text-xl font-display font-bold mb-4">Video Editing</h4>
+                        <p class="text-gray-400">Professional video production and editing to bring your brand's story to life through motion.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover-glow transition-all duration-500 group" data-aos="fade-up" data-aos-delay="500">
+                        <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-red transition-colors duration-500">
+                            <i data-lucide="layout" class="text-brand-red group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h4 class="text-xl font-display font-bold mb-4">Web Design</h4>
+                        <p class="text-gray-400">Modern, responsive websites designed for optimal user experience and high conversion rates.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover-glow transition-all duration-500 group" data-aos="fade-up" data-aos-delay="600">
+                        <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-red transition-colors duration-500">
+                            <i data-lucide="search" class="text-brand-red group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h4 class="text-xl font-display font-bold mb-4">SEO</h4>
+                        <p class="text-gray-400">Search engine optimization to improve your visibility and drive organic traffic to your site.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover-glow transition-all duration-500 group" data-aos="fade-up" data-aos-delay="700">
+                        <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-red transition-colors duration-500">
+                            <i data-lucide="pen-tool" class="text-brand-red group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h4 class="text-xl font-display font-bold mb-4">Content Creation</h4>
+                        <p class="text-gray-400">Engaging copywriting and content strategy that resonates with your target audience.</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl hover-glow transition-all duration-500 group" data-aos="fade-up" data-aos-delay="800">
+                        <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-red transition-colors duration-500">
+                            <i data-lucide="zap" class="text-brand-red group-hover:text-white transition-colors duration-500"></i>
+                        </div>
+                        <h4 class="text-xl font-display font-bold mb-4">Ad Campaigns</h4>
+                        <p class="text-gray-400">Result-oriented paid advertising across Google, Meta, and other premium ad networks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
+                    <div class="mb-6 md:mb-0">
+                        <h2 class="text-brand-red font-display font-bold tracking-widest uppercase mb-4">Our Work</h2>
+                        <h3 class="text-4xl md:text-5xl font-display font-bold">Featured <span class="text-gradient">Projects</span></h3>
+                    </div>
+                    <!-- Category Filter -->
+                    <div class="flex flex-wrap gap-4 mt-6 md:mt-0">
+                        <template x-for="cat in ['All', 'E-commerce', 'Branding', 'Solar Business', 'News Media', 'Corporate', 'Tech Solutions']">
+                            <button 
+                                @click="activeCategory = cat"
+                                :class="activeCategory === cat ? 'bg-brand-red border-brand-red' : 'glass border-white/10 hover:border-brand-red'"
+                                class="px-6 py-2 rounded-full transition-all border text-sm font-medium"
+                                x-text="cat">
+                            </button>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="masonry-grid">
+                    <template x-for="project in projects">
+                        <div 
+                            x-show="activeCategory === 'All' || activeCategory === project.category"
+                            x-transition:enter="transition ease-out duration-300"
+                            x-transition:enter-start="opacity-0 scale-95"
+                            x-transition:enter-end="opacity-100 scale-100"
+                            class="group relative overflow-hidden rounded-3xl glass cursor-pointer"
+                            @click="selectedProject = project">
+                            <img :src="project.image" :alt="project.title" class="w-full h-80 object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-transparent opacity-90 flex flex-col justify-end p-8 translate-y-8 group-hover:translate-y-0 transition-all duration-500">
+                                <span class="text-brand-red font-bold text-sm uppercase tracking-widest mb-2" x-text="project.category"></span>
+                                <h4 class="text-2xl font-display font-bold mb-2" x-text="project.title"></h4>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <template x-for="tag in project.tags">
+                                        <span class="text-[10px] uppercase bg-white/10 px-2 py-1 rounded" x-text="tag"></span>
+                                    </template>
+                                </div>
+                                <span class="inline-flex items-center text-white font-bold group-hover:text-brand-red transition-colors">
+                                    View Project <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats, Why Choose Us, and Contact Sections... -->
+        <!-- Stats Section -->
+        <section class="py-20 glass border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-5xl font-display font-bold text-brand-red mb-2">250+</div>
+                        <div class="text-gray-400 uppercase tracking-widest text-sm">Projects Completed</div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-5xl font-display font-bold text-brand-red mb-2">98%</div>
+                        <div class="text-gray-400 uppercase tracking-widest text-sm">Client Satisfaction</div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-5xl font-display font-bold text-brand-red mb-2">12+</div>
+                        <div class="text-gray-400 uppercase tracking-widest text-sm">Years Experience</div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="400">
+                        <div class="text-5xl font-display font-bold text-brand-red mb-2">5M+</div>
+                        <div class="text-gray-400 uppercase tracking-widest text-sm">Campaign Reach</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <div data-aos="fade-right">
+                        <h2 class="text-brand-red font-display font-bold tracking-widest uppercase mb-4">Get In Touch</h2>
+                        <h3 class="text-4xl md:text-5xl font-display font-bold mb-8">Let's Start Your <span class="text-gradient">Growth Journey</span></h3>
+                        <p class="text-gray-400 text-lg mb-10">Ready to take your brand to the next level? Contact us today for a free consultation and let's discuss how we can help you grow.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <a href="https://wa.me/923067739954" target="_blank" class="flex items-center space-x-4 glass p-6 rounded-2xl hover:bg-brand-red/10 transition-all border border-white/5">
+                                    <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="phone" class="text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">WhatsApp Us</h4>
+                                        <p class="text-gray-400">+92 306 7739954</p>
+                                    </div>
+                                </a>
+                                <a href="tel:+923067739954" class="flex items-center space-x-4 glass p-6 rounded-2xl hover:bg-brand-red/10 transition-all border border-white/5">
+                                    <div class="w-12 h-12 bg-brand-red/20 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="phone-call" class="text-brand-red"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold">Call Us</h4>
+                                        <p class="text-gray-400">+92 306 7739954</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="flex items-center space-x-4 glass p-6 rounded-2xl border border-white/5">
+                                <div class="w-12 h-12 bg-brand-red/20 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="mail" class="text-brand-red"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Email Us</h4>
+                                    <p class="text-gray-400">xp.computer09@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 glass p-6 rounded-2xl border border-white/5">
+                                <div class="w-12 h-12 bg-brand-red/20 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="text-brand-red"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold">Visit Us</h4>
+                                    <p class="text-gray-400">Bahria Town, Lahore, Pakistan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass p-10 rounded-3xl border border-white/10" data-aos="fade-left">
+                        <form action="https://formspree.io/f/xp.computer09@gmail.com" method="POST" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-2">Full Name</label>
+                                    <input type="text" name="name" required class="w-full bg-brand-dark/50 border border-white/10 rounded-xl px-4 py-3 focus:border-brand-red focus:ring-1 focus:ring-brand-red outline-none transition-all">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
+                                    <input type="email" name="email" required class="w-full bg-brand-dark/50 border border-white/10 rounded-xl px-4 py-3 focus:border-brand-red focus:ring-1 focus:ring-brand-red outline-none transition-all">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Service Interested In</label>
+                                <select name="service" class="w-full bg-brand-dark/50 border border-white/10 rounded-xl px-4 py-3 focus:border-brand-red focus:ring-1 focus:ring-brand-red outline-none transition-all appearance-none">
+                                    <option>Social Media Marketing</option>
+                                    <option>Graphic Design</option>
+                                    <option>Web Design</option>
+                                    <option>SEO</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Your Message</label>
+                                <textarea name="message" rows="4" required class="w-full bg-brand-dark/50 border border-white/10 rounded-xl px-4 py-3 focus:border-brand-red focus:ring-1 focus:ring-brand-red outline-none transition-all"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-brand-red hover:bg-red-700 rounded-xl font-bold text-lg transition-all shadow-lg shadow-brand-red/20">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Modal -->
+    <div 
+        x-show="selectedProject" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 lg:p-10"
+        style="display: none;">
+        
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-xl" @click="selectedProject = null"></div>
+        
+        <div 
+            x-show="selectedProject"
+            x-transition:enter="transition ease-out duration-500 transform"
+            x-transition:enter-start="opacity-0 scale-95 translate-y-10"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            class="relative w-full max-w-5xl glass rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row max-h-[90vh]">
+            
+            <button @click="selectedProject = null" class="absolute top-6 right-6 z-10 p-2 bg-black/50 hover:bg-brand-red rounded-full transition-all">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="lg:w-3/5 overflow-hidden">
+                <img :src="selectedProject?.image" :alt="selectedProject?.title" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="lg:w-2/5 p-8 lg:p-12 overflow-y-auto">
+                <span class="text-brand-red font-bold text-sm uppercase tracking-widest mb-4 block" x-text="selectedProject?.category"></span>
+                <h3 class="text-3xl font-display font-bold mb-6" x-text="selectedProject?.title"></h3>
+                <p class="text-gray-400 text-lg mb-8 leading-relaxed" x-text="selectedProject?.desc"></p>
+                
+                <div class="mb-8">
+                    <h4 class="text-sm font-bold uppercase tracking-widest text-white mb-4">Technologies Used</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <template x-for="tag in selectedProject?.tags">
+                            <span class="glass px-3 py-1 rounded-full text-xs text-gray-300" x-text="tag"></span>
+                        </template>
+                    </div>
+                </div>
+                
+                <a href="#contact" @click="selectedProject = null" class="inline-flex items-center justify-center w-full py-4 bg-brand-red hover:bg-red-700 rounded-xl font-bold transition-all">
+                    Inquire About Similar Project <i data-lucide="external-link" class="ml-2 w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex flex-col items-center">
+                <div class="flex items-center space-x-2 mb-6">
+                    <span class="text-3xl font-display font-bold text-brand-red">XP</span>
+                    <span class="text-2xl font-display font-bold tracking-tight">MARKETING BTL</span>
+                </div>
+                <p class="text-gray-400 max-w-md mb-8">
+                    Elevating brands through modern creative solutions and data-driven marketing strategies by <strong>Zubair</strong>.
+                </p>
+                <div class="flex space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-brand-red transition-colors"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-red transition-colors"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-red transition-colors"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-red transition-colors"><i data-lucide="linkedin"></i></a>
+                </div>
+                <div class="text-sm text-gray-500">
+                    &copy; 2024 XP Marketing BTL. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Particle Animation
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    speedY: (Math.random() - 0.5) * 0.5,
+                    opacity: Math.random() * 0.5 + 0.1
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(225, 29, 72, ${p.opacity})`;
+                ctx.fill();
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animateParticles();
+
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-quad',
+            offset: 100,
+        });
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
