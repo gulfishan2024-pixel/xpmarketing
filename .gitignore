@@ -1,3 +1,6 @@
-.git
+﻿.git
 .git/
-.git*\ntool_content_files.txt\n.git_status.txt\n.git_status_utf8.txt\n.git_remote.txt\n
+tool_content_files.txt
+.git_status.txt
+.git_status_utf8.txt
+.git_remote.txt
